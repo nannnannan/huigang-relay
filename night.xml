@@ -2,32 +2,32 @@
 <rss version="2.0">
   <channel>
     <title>洄港夜航 · 失物招领</title>
-    <link>https://nannnannan.github.io/huigang-relay/</link>
+    <link>https://relay.nannlabs.com/</link>
     <language>zh-CN</language>
     <description>《流窜人工智能》虚构广播存档。第 016 期被分给了江的两岸。两盘带对齐开头，一起播。</description>
     <item>
       <title>第 017 期 · 失物招领</title>
-      <link>https://nannnannan.github.io/huigang-relay/</link>
+      <link>https://relay.nannlabs.com/</link>
       <description>今晚，拆掉的电话亭打进了电台。</description>
       <pubDate>Sat, 26 Dec 2026 02:17:00 +0800</pubDate>
       <guid isPermaLink="false">huigang-air-night-shift</guid>
-      <enclosure url="https://nannnannan.github.io/huigang-relay/media/night-shift.mp3" length="482693" type="audio/mpeg" />
+      <enclosure url="https://relay.nannlabs.com/media/night-shift.mp3" length="482693" type="audio/mpeg" />
     </item>
     <item>
       <title>第 016 期上半封 · 西岸 91.2</title>
-      <link>https://nannnannan.github.io/huigang-relay/?fm=91.2</link>
+      <link>https://relay.nannlabs.com/?fm=91.2</link>
       <description>空白处，是江对岸的话。回到电台，调到西岸的频率，收下半封信。</description>
       <pubDate>Fri, 25 Dec 2026 23:17:01 +0800</pubDate>
       <guid isPermaLink="false">huigang-air-west</guid>
-      <enclosure url="https://nannnannan.github.io/huigang-relay/media/west.mp3" length="276861" type="audio/mpeg" />
+      <enclosure url="https://relay.nannlabs.com/media/west.mp3" length="276861" type="audio/mpeg" />
     </item>
     <item>
       <title>第 016 期下半封 · 东岸 103.7</title>
-      <link>https://nannnannan.github.io/huigang-relay/?fm=103.7</link>
+      <link>https://relay.nannlabs.com/?fm=103.7</link>
       <description>另一半在西岸。在电台收到两半，或把两段音频从起点同步播放。</description>
       <pubDate>Fri, 25 Dec 2026 23:17:00 +0800</pubDate>
       <guid isPermaLink="false">huigang-air-east</guid>
-      <enclosure url="https://nannnannan.github.io/huigang-relay/media/east.mp3" length="276861" type="audio/mpeg" />
+      <enclosure url="https://relay.nannlabs.com/media/east.mp3" length="276861" type="audio/mpeg" />
     </item>
   </channel>
 </rss>

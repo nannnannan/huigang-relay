@@ -1,6 +1,6 @@
 # 流窜人工智能
 
-[在洄港收听深夜广播](https://nannnannan.github.io/huigang-relay/)
+[在洄港收听深夜广播](https://relay.nannlabs.com/)
 
 一个虚构的中文网络解谜故事，由 Nannlabs 制作。没有人守在真电话的另一头。请不要拨号、联系现实中的个人或向任何人提供个人信息。
 
