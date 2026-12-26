@@ -11,9 +11,10 @@
 <meta property="og:title" content="流窜人工智能 · 洄港夜航">
 <meta property="og:type" content="website">
 <meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
-<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:image" content="https://nannnannan.github.io/huigang-relay/media/poster.jpg">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="./night.xml" title="洄港夜航 · 节目存档">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="preload" href="./media/quay.webp" as="image" fetchpriority="high"><link rel="preload" href="./media/title.svg" as="image">
 <link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./hero.css">
@@ -34,7 +35,11 @@
     <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="./icons.svg#help"/></svg></button>
   </nav>
 </header>
-<main id="main" tabindex="-1"><div class="vista">
+<main id="main" tabindex="-1"><!-- 给翻到这页背面的听众。
+    有人把第016期撕成两半，一半飘到了东岸，一半留在西岸。
+    查查本台的节目存档 night.xml，或者点收音机上的频率。——陈默
+-->
+<div class="vista">
   <img src="./media/quay.webp" alt="雨夜的洄港旧渡口，红色公用电话亭还亮着灯" class="quay" width="1672" height="941" fetchpriority="high">
   <img alt="" class="studio" id="boothView" width="1672" height="941">
   <canvas id="rain" aria-hidden="true"></canvas>
@@ -72,8 +77,8 @@
   </div>
 </section>
 <div class="band" aria-label="收音机">
-  <div class="band-note" id="stationNote" hidden><span id="stationLabel"></span><button id="returnFM">回到夜航</button></div>
-  <div class="reading"><span>FM</span><output for="bandSelect" id="freq">88.7</output><small>MHz</small></div>
+  <div class="band-note" id="stationNote" hidden><span id="stationLabel"></span><button id="takeSide" hidden>收信</button><button id="returnFM">回到夜航</button></div>
+  <button class="reading" id="frequencies" title="查看旧频率表" aria-label="查看旧频率表和其他节目"><span>FM</span><span id="freq">88.7</span><small>MHz</small></button>
   <div class="scale">
     <div id="ticks" aria-hidden="true"></div><span class="needle" aria-hidden="true"></span>
     <input id="bandSelect" type="range" min="875" max="1080" step="1" value="887" aria-label="探索频段，洄港夜航在 FM 88.7">

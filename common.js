@@ -7,7 +7,7 @@ window.R = (() => {
   const mount=new URL('.',document.currentScript.src).pathname.replace(/\/$/,'');
   function local(path){return mount+path}
   const key = 'huigang.relay.v1.';
-  const flags = ['air','id','tape','paper','watch','freq','dial','talk','miss','mail','third','archive','clear','letter','said','asked0','asked1','asked2','asked3'];
+  const flags = ['air','id','tape','paper','watch','freq','dial','talk','miss','mail','third','archive','clear','letter','said','asked0','asked1','asked2','asked3','east','west','bridge'];
   let storage, persistent=false, volatile={};
   for (const scope of ['localStorage','sessionStorage']) {
     try {
@@ -122,6 +122,7 @@ window.R = (() => {
     show('玩法说明',`<p><strong>《流窜人工智能》</strong> 是一场虚构的网络解谜游戏（ARG）。你是偶然听到广播的听众。跟着线索，找出是谁在使用林岑的声音。</p>
     <p>从广播开始。听到有规律的声音就记下来，看看是谁留下的。你可以随时翻开「调查手记」找提示，或在手记里记下自己的推断。</p>
     <h3>可以和朋友分头查</h3><p>拿到工号后，录音室和旧报纸可以分头查。把线索页的网址发给朋友，交换你们看到的结果，再回到总机。一个人也能走完所有路线。</p>
+    <p>喜欢翻旧档案的话，点开场下方的 FM 频率。上期节目还散在江的两岸。</p>
     <p>全程可以静音。录音有文字记录，录像有逐帧记录。故事里的时间不会催你，也不用等到半夜。</p>
     <p class="rule-note">故事中的人、机构和来电均为虚构。无需拨打电话、收发邮件、登录账号或执行文件。GitHub 上的档案可在站内对照。场景与播音使用了生成式工具。</p>
     <p class="dim">${persistent?'进度和笔记只保存在这个浏览器里。清除站点数据会丢失存档。':storage?'浏览器只允许本标签页临时保存，关闭后进度会消失。':'浏览器未开放存储。请沿页内链接继续，关闭后可能丢失进度。'}页面不索取个人信息。未接入在线模型。故事由 Nannlabs 制作。</p>
@@ -172,6 +173,7 @@ window.R = (() => {
     }
     if(get('talk'))row('/line/','signal','十七号来电','它还在等你的答复。');
     if(get('miss')||get('mail'))row('/mail/','mail','未投递的邮件',get('third')?'找到了四个字的办法。':'交接单有不止一个版本。');
+    if(get('east')||get('west'))row('/?fm=letters','mail','听众来信 · 016',get('west')&&get('east')?'两岸的声音合在了一起。':'另一半还在对岸。');
     const ways=[['archive','留在循环里的夜航'],['clear','清空的线路'],['letter','写字的接线员']].filter(([k])=>get(k));
     ways.forEach(([k,t])=>row('/end/?choice='+k,'circle',t,'重读这次结局'));
     const hs=`<h3 style="margin:0 0 13px">${icon('light')} ${task}</h3><div class="prompts">${help.map((x,i)=>`<details><summary>${['给我一点提示','再具体些','直接看解法（含剧透）'][i]}</summary><p>${x}</p></details>`).join('')}</div>`;

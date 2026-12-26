@@ -83,13 +83,18 @@ for(let n=875;n<=1080;n++){
   if(n%20===0)meter+=`<b style="left:${u.toFixed(2)}%">${n/10}</b>`;
 }
 $('#ticks').innerHTML=meter;
-const intercepts={912:'轮渡停航通知。末班船只往东岸。',964:'……试录。第十七条。仅总机可收听原带。',1037:'雾里，记得留一盏灯。'};
+const intercepts={912:'西岸 · 一封断信',964:'……试录。第十七条。仅总机可收听原带。',1037:'东岸 · 一封断信'};
+const take=$('#takeSide');
+const freqKey=new URLSearchParams(location.search).get('fm');
+let clipURL;
+const half=n=>n===912?'west':n===1037?'east':'';
 function tune(n){
   band.value=n;
   $('#freq').textContent=(n/10).toFixed(1);
   band.setAttribute('aria-valuetext',(n/10).toFixed(1)+' 兆赫');
   $('.scale').style.setProperty('--pct',(n-875)/205*100+'%');
   note.hidden=n===887;
+  take.hidden=!half(n);
   if(n!==887){
     cast.pause();
     const near=Object.keys(intercepts).find(m=>Math.abs(n-m)<5);
@@ -97,8 +102,72 @@ function tune(n){
     if(n===964)set('heard964');
   }
 }
-tune(887);
-band.oninput=()=>tune(Number(band.value));
+function list(){
+  show('旧频率表',`<p class="dim">东岸和西岸各有一台转播机。它们一直串台，夜里来信时，一半落在江这边，一半落在江那边。</p>
+   <button class="shift" style="width:100%;text-align:left" data-side="887">${icon('radio')}<span><strong>88.7　洄港夜航</strong><small>第 017 期 · 失物招领</small></span>${icon('arrow')}</button>
+   ${[912,1037].map(n=>`<button class="shift" style="width:100%;text-align:left" data-side="${n}">${icon('mail')}<span><strong>${(n/10).toFixed(1)}　${n===912?'西岸':'东岸'}转播站</strong><small>第 016 期 · ${get(half(n))?'已收下半封来信':'信号残缺'}</small></span>${icon('arrow')}</button>`).join('')}
+   <div class="foot-link"><a class="plain" href="${R.local('/night.xml')}" target="_blank" rel="noopener">${icon('out')} 节目存档 · RSS</a>
+   ${get('west')&&get('east')?'<button class="plain" id="pair">合听来信 →</button>':''}</div>
+   <p class="dim">这份节目存档可以用播客软件打开。直接在这里收信也行。</p>`);
+  $$('[data-side]').forEach(b=>b.onclick=()=>{
+    R.close();
+    const n=+b.dataset.side;
+    tune(n);
+    if(n===887){if(player.hidden)$('#listen').click();else play()}
+    else{take.focus({preventScroll:true});note.scrollIntoView({block:'nearest'})}
+  });
+  if($('#pair'))$('#pair').onclick=()=>letter(912);
+}
+function letter(n){
+  if(!half(n))return;
+  cast.pause();set(half(n));
+  const west=n===912,both=get('east')&&get('west');
+  const text=both?'下面这封信，没有写寄信人的名字。<br><br>周师傅，你下班那晚，我看见你从桥上走过去了。走到一半，你回过一次头。<br><br>我也朝你挥了挥手。可惜你看见的，只是电话亭里的灯，闪了两下。':
+    west?'下面这封信，……<br>周师傅，你下班那晚，……<br>走到一半，……<br>我也朝你……<br>可惜你看见的……闪了两下。':'……没有写寄信人的名字。<br>……我看见你从桥上走过去了。<br>……你回过一次头。<br>……挥了挥手。<br>……只是电话亭里的灯……';
+  const src=s=>R.local('/media/'+s+'.mp3');
+  const audioRow=(s,t)=>`<a class="plain" href="${src(s)}" download="${s}.mp3">${icon('down')} ${t}原音</a>`;
+  show(both?'一封完整的信':'第 016 期 · '+(west?'西岸':'东岸'),`<p class="dim">${both?'两段声音从同一秒开始，空白的地方刚好补上了。':'这条频率只转播了半封信，另一半还在'+(west?'东岸':'西岸')+'。'}</p>
+    <audio style="width:100%;margin-top:12px" controls preload="metadata" id="sideVoice"></audio>
+    <p id="joinStatus" role="status" class="dim"></p>
+    <div class="rule-note"><p style="margin:0">${text}</p></div>
+    <div class="foot-link">${both?audioRow('west','西岸')+audioRow('east','东岸'):audioRow(half(n),west?'西岸':'东岸')+'<button class="plain" id="findOther">去找另一半 '+icon('arrow')+'</button>'}</div>
+    <button class="action" id="returnDial">回到失物招领 ${icon('radio')}</button>`);
+  const side=$('#sideVoice');
+  $('#returnDial').onclick=()=>{side.pause();R.close();tune(887)};
+  if($('#findOther'))$('#findOther').onclick=()=>{side.pause();list()};
+  const prepare=async()=>{
+    if(!both){side.src=src(half(n));return}
+    set('bridge');
+    if(clipURL){side.src=clipURL;return}
+    $('#joinStatus').textContent='把两岸的声音放在同一条时间线上…';
+    const context=new OfflineAudioContext(1,23*48000,48000);
+    const all=await Promise.all(['east','west'].map(async s=>{
+      const res=await fetch(src(s));if(!res.ok)throw Error('clip');return context.decodeAudioData(await res.arrayBuffer());
+    }));
+    for(const buf of all){
+      const part=context.createBufferSource();part.buffer=buf;part.connect(context.destination);part.start(0);
+    }
+    const frames=(await context.startRendering()).getChannelData(0);
+    const data=new ArrayBuffer(44+frames.length*2),v=new DataView(data);
+    v.setUint32(0,0x52494646);v.setUint32(4,data.byteLength-8,true);v.setUint32(8,0x57415645);
+    v.setUint32(12,0x666d7420);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,48000,true);v.setUint32(28,96000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+    v.setUint32(36,0x64617461);v.setUint32(40,frames.length*2,true);
+    for(let j=0;j<frames.length;j++)v.setInt16(44+j*2,Math.round(Math.min(1,Math.max(-1,frames[j]))*32767),true);
+    clipURL=URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
+    if(side.isConnected){side.src=clipURL;$('#joinStatus').textContent='已合听　／　23 秒'}
+  };
+  prepare().catch(()=>{if(side.isConnected){side.hidden=true;$('#joinStatus').textContent='录音暂时无法载入，下面保留了文字记录。'}});
+  $('#drawer').addEventListener('close',()=>side.pause(),{once:true});
+}
+tune(['91.2','103.7'].includes(freqKey)?Math.round(Number(freqKey)*10):887);
+if(freqKey==='letters')list();
+$('#frequencies').onclick=list;
+take.onclick=()=>letter(+band.value);
+band.oninput=()=>tune(+band.value);
+band.addEventListener('change',()=>{
+  const n=+band.value,near=[887,912,964,1037].find(v=>Math.abs(n-v)<=2);
+  if(near&&band.matches(':not(:focus-visible)'))tune(near);
+});
 $('#returnFM').onclick=()=>tune(887);
 cast.addEventListener('play',()=>tune(887));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

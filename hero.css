@@ -34,9 +34,9 @@
 #backIn .plain{color:#ffab81;font-size:14px}
 .band{margin:0 var(--edge);height:var(--foot);display:flex;align-items:center;gap:clamp(22px,3vw,56px);position:relative;flex-shrink:0;padding-bottom:10px;color:#f0eee5}
 .reading{display:flex;align-items:baseline;gap:9px;font:16px var(--mono);white-space:nowrap;line-height:1}
-.reading output{font-size:clamp(24px,2.1vw,37px);letter-spacing:-.03em;color:#fff6ec}
+.reading #freq{font-size:clamp(24px,2.1vw,37px);letter-spacing:-.03em;color:#fff6ec}
 .reading small{color:#c8d4d5;font-size:13px}
-.reading>span{color:var(--hot);font-size:15px;font-weight:700;letter-spacing:.03em}
+.reading>span:first-child{color:var(--hot);font-size:15px;font-weight:700;letter-spacing:.03em}
 .scale{--pct:5.85366%;position:relative;flex:1;height:58px;min-width:10px;isolation:isolate;margin-top:10px}
 .scale input,.scrub input{position:absolute;z-index:3;inset:0;width:100%;height:100%;appearance:none;opacity:0;cursor:ew-resize;margin:0;padding:0}
 .scale input::-webkit-slider-thumb,.scrub input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
@@ -53,7 +53,7 @@
 .signal-light{width:6px;height:6px;animation:transmit 3.4s ease-in-out infinite}
 @keyframes transmit{50%{opacity:.5}}
 .band-note{position:absolute;bottom:calc(50% + 43px);left:0;background:#0d1e25f2;border:1px solid #52727e70;color:#efeee6;border-radius:2px;padding:12px 18px;display:flex;align-items:center;gap:18px;z-index:4;box-shadow:0 8px 35px #0005;font-size:14px}
-.band-note button{color:#ff9874;border-left:1px solid #eaf4f53f;padding-left:15px;white-space:nowrap;min-height:30px}
+.reading{cursor:pointer;min-height:44px;align-items:baseline;padding-top:5px}.reading:hover #freq{color:#ff9a76}.band-note button{color:#ff9874;border-left:1px solid #eaf4f53f;padding-left:15px;white-space:nowrap;min-height:30px}
 .onair-copy{width:min(560px,52vw);animation:live .58s ease-out both;position:relative}
 #player{padding-block:22px 36px}
 #toCover{margin-bottom:clamp(16px,3.2svh,33px);color:#ced7d8}
@@ -96,7 +96,7 @@
   .front-choices{margin-top:27px;gap:7vw}.front-choices #listen{min-height:51px;font-size:15px;padding:12px 18px;gap:9px}
   #listen small{font-size:13px;padding-left:11px}#read{font-size:14px;gap:7px}#read .ico{width:17px}
   #backIn{position:static;margin-top:6px}
-  .band{gap:20px;padding-bottom:0}.reading{gap:6px}.reading output{font-size:22px}.reading small,.dial-end{display:none}.reading>span{font-size:14px}
+  .band{gap:20px;padding-bottom:0}.reading{gap:6px}.reading #freq{font-size:22px}.reading small,.dial-end{display:none}.reading>span:first-child{font-size:14px}
   .scale{margin-right:8px}#ticks b{font-size:11px}#ticks i.minor{display:none}#ticks b:nth-of-type(even){display:none}
   .band-note{bottom:calc(50% + 31px);max-width:100%;font-size:13px;gap:12px;line-height:1.65;padding:8px 12px}
   .onair-copy{width:100%}#player{padding-top:clamp(80px,18svh,235px);padding-bottom:12px}
