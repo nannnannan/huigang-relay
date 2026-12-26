@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>末班接线室｜流窜人工智能</title>
+<meta name="description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta name="theme-color" content="#0a161c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="末班接线室｜流窜人工智能">
+<meta property="og:type" content="website">
+<meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../switch.css">
+<script src="../peaks.js" defer></script><script src="../common.js" defer></script><script src="../exchange.js" defer></script>
+</head>
+<body data-page="exchange" class="page-exchange">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <a href="../" class="call-sign" aria-label="洄港夜航，返回开场">
+    <svg viewBox="0 0 46 32" aria-hidden="true" class="station"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M2 14v4M7 10v12M12 6v20M17 11v10M22 2v28M27 6v20M32 12v8M37 9v14M42 14v4"/></g></svg>
+    <strong>洄港夜航</strong>
+  </a>
+  <span class="barName">旧港总机</span>
+  <nav class="site-tools" aria-label="调查工具">
+    <button class="utility amb-btn" id="amb" type="button" aria-label="环境音，关闭" aria-pressed="false"><span id="ambIcon"><svg aria-hidden="true" class="ico"><use href="../icons.svg#muted"/></svg></span><span class="txt">环境音</span></button>
+    <button class="utility" id="journal" type="button" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg><span>调查手记</span><span class="notice" hidden></span></button>
+    <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#help"/></svg></button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><div class="central">
+  <div class="switch-header">
+    <div><a class="crumb" href="../duty/"><svg aria-hidden="true" class="ico"><use href="../icons.svg#back"/></svg> 值班簿</a>
+      <h1>旧港总机</h1><p class="subtitle">找到失主的原话，接通旧渡口那台电话。</p>
+    </div>
+    <button class="plain" data-hint><svg aria-hidden="true" class="ico"><use href="../icons.svg#light"/></svg> 看提示</button>
+  </div>
+  <div class="hardware">
+    <div class="bay" id="tune">
+      <div class="panel-head"><span><b>A</b> 调频接收</span><a href="../tape/">双轨录音 <svg aria-hidden="true" class="ico"><use href="../icons.svg#out"/></svg></a></div>
+      <div class="phosphor">
+        <form id="freqForm">
+          <label for="tuning">FM</label>
+          <input autocomplete="off" id="tuning" type="text" inputmode="decimal" aria-label="手动输入频率，兆赫" enterkeyhint="done" value="88.7" maxlength="6" spellcheck="false">
+          <span>MHz</span>
+        </form>
+        <span id="radioLamp" class="lamp"></span>
+      </div>
+      <div class="tuning-scale">
+        <div id="dialRange"><div id="ruler"></div><i></i></div>
+        <input type="range" id="dialSlider" min="875" max="1080" value="887" step="1" aria-label="调频滑尺">
+      </div>
+      <div class="dial-actions">
+        <button type="button" class="step" id="dec" aria-label="降低 0.1 兆赫">−</button>
+        <button id="crown" type="button" aria-label="拖动旋钮左右调频，或点击编辑频率" title="拖动调谐或点击输入"><span></span></button>
+        <button type="button" class="step" id="inc" aria-label="升高 0.1 兆赫">+</button>
+        <button type="submit" form="freqForm" class="push" id="lock">锁定信号</button>
+      </div>
+      <p class="tuning-note" id="lockNote" role="status">可拖动频标，也可点数字输入频率。</p>
+    </div>
+    <div class="bay phone" id="phone">
+      <div class="panel-head"><span><b>B</b> 分机接续</span><a href="../paper/#grid">晚报夹页 <svg aria-hidden="true" class="ico"><use href="../icons.svg#out"/></svg></a></div>
+      <div class="phosphor">
+        <form id="phoneForm"><label for="number">分机</label>
+          <input id="number" aria-label="四位分机号" type="text" inputmode="numeric" maxlength="8" pattern="[0-9０-９]*" placeholder="····" enterkeyhint="go" autocomplete="off"></form>
+        <span id="dialLamp" class="lamp"></span>
+      </div>
+      <div class="keypad">
+        <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+        <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+        <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+        <button id="erase" aria-label="退格"><svg aria-hidden="true" class="ico"><use href="../icons.svg#del"/></svg></button><button data-n="0">0</button>
+        <button id="dial" class="push" type="submit" form="phoneForm" aria-label="拨号"><svg aria-hidden="true" class="ico"><use href="../icons.svg#phone"/></svg> <span>拨号</span></button>
+      </div>
+      <p class="tuning-note" id="phoneNote" role="status">仅连接游戏中的虚构分机。</p>
+    </div>
+  </div>
+  <section id="witness" hidden>
+    <div class="witness-top">
+      <h2>林岑的试录原带</h2><span class="mono">2012.04.16</span>
+    </div>
+    <div class="witness-player">
+      <audio id="witnessAudio" src="../media/take-17.mp3" preload="none"></audio>
+      <button class="round" id="listenPermit" aria-label="播放"><svg aria-hidden="true" class="ico"><use href="../icons.svg#play"/></svg></button>
+      <div class="scrub"><div class="track shadow"></div><div class="track fill"></div><input type="range" min="0" value="0" id="seekPermit" aria-label="原带进度"></div>
+      <span id="permitTime" class="mono"></span>
+    </div>
+    <p id="speaking">“我是林岑。今天试录，第十七条。”</p>
+    <details id="permitText"><summary>展开原带文字记录</summary>
+      <p>我是林岑。今天试录，第十七条。</p><p>“如果你在江边找不到回家的船，请拨零，我帮你问。”</p>
+      <p>等一下，小陈，带子还转着吗？签字那张纸上写的是，借给渡口报站用。哪天船停开了，记得把我的声音还给我啊。</p>
+    </details>
+  </section>
+  <div class="next-switch">
+    <span id="status" role="status"></span><a class="action" id="connect" href="../line/" hidden><svg aria-hidden="true" class="ico"><use href="../icons.svg#phone"/></svg> 接听来电</a>
+    <a class="plain" id="lostStep" href="../duty/" hidden>回到值班簿 <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></a>
+  </div>
+</div></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-top"><h2 id="drawerName">调查手记</h2><button class="round" id="closeDrawer" aria-label="关闭窗口"><svg aria-hidden="true" class="ico"><use href="../icons.svg#x"/></svg></button></div>
+  <div id="drawerBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><div class="no-script">《流窜人工智能》是一场虚构的网络解谜游戏。请启用 JavaScript 以使用播放器和手记。<a href="../media/night-shift.mp3">直接听广播</a></div></noscript>
+</body></html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v20H7.5A2.5 2.5 0 0 1 5 19.5Zm0 15A2.5 2.5 0 0 1 7.5 17H20M9 6h7M9 10h4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.75 2.75 0 1 1 4.4 2.1c-1.6 1-1.7 1.3-1.7 2.6M12 17h.01"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zM15 8q4 4 0 8M18.5 5q6.5 7 0 14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.4c0-1.4 1.05-2 2.26-1.3l13.07 7.52c1.17.67 1.17 2.09 0 2.76L7.76 20.9c-1.21.7-2.26.1-2.26-1.3Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 2.5h10L20 8v13.5H5zM14.5 3v5.5H20M9 12.5h7m-7 4h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .25 5M4 4v6h6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c2 4 3 5 7 7l2-3 5 2v4q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="8" cy="14" r="3"/><path d="M3 7l16-5m-4 10h4m-4 4h1"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="light" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4.5-4-8a7 7 0 1 1 14 0c0 3.5-4 5-4 8Zm1 4h4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M3 6l9 7 9-7"/></symbol>
+<symbol id="tape" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="2"/><circle cx="7" cy="11" r="2.7"/><circle cx="17" cy="11" r="2.7"/><path d="M7 13.7h10M6 19l1-2h10l1 2"/></symbol>
+<symbol id="signal" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+<symbol id="del" viewBox="0 0 24 24"><path d="M2 12l6-7h14v14H8zM12 9l6 6m0-6-6 6"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V2h12v6m0 9h4V8H2v9h4m0-4h12v9H6zm12-2h1"/></symbol>
+</svg>

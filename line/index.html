@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>十七号来电｜流窜人工智能</title>
+<meta name="description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta name="theme-color" content="#0a161c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="十七号来电｜流窜人工智能">
+<meta property="og:type" content="website">
+<meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../line.css">
+<script src="../common.js" defer></script><script src="../line.js" defer></script>
+</head>
+<body data-page="line" class="page-line">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <a href="../" class="call-sign" aria-label="洄港夜航，返回开场">
+    <svg viewBox="0 0 46 32" aria-hidden="true" class="station"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M2 14v4M7 10v12M12 6v20M17 11v10M22 2v28M27 6v20M32 12v8M37 9v14M42 14v4"/></g></svg>
+    <strong>洄港夜航</strong>
+  </a>
+  <span class="barName">人工接听</span>
+  <nav class="site-tools" aria-label="调查工具">
+    <button class="utility amb-btn" id="amb" type="button" aria-label="环境音，关闭" aria-pressed="false"><span id="ambIcon"><svg aria-hidden="true" class="ico"><use href="../icons.svg#muted"/></svg></span><span class="txt">环境音</span></button>
+    <button class="utility" id="journal" type="button" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg><span>调查手记</span><span class="notice" hidden></span></button>
+    <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#help"/></svg></button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><div class="line-space">
+ <section class="call-frame">
+   <a class="crumb" href="../exchange/"><svg aria-hidden="true" class="ico"><use href="../icons.svg#back"/></svg> 回到总机</a>
+   <div id="figure"><canvas width="456" height="336" id="face" aria-hidden="true"></canvas></div>
+   <div class="line-ident"><span class="led" aria-hidden="true"></span><h1>十七号话机</h1></div>
+   <p id="presence">旧渡口　／　待接通</p>
+   <button id="tapeProof" class="plain"><svg aria-hidden="true" class="ico"><use href="../icons.svg#tape"/></svg> 重读录音末尾</button>
+ </section>
+ <section class="conversation" aria-label="通话记录">
+   <div class="line-top"><span class="mn">洄港夜航 · 转接</span><span class="date mono">02:24</span></div>
+   <div id="turns" aria-live="polite" aria-atomic="false"></div>
+   <div id="response"></div>
+   <div id="callback" role="status" hidden>
+     <div><svg aria-hidden="true" class="ico"><use href="../icons.svg#phone"/></svg><span>有一通来自空号的回电。</span></div>
+     <a href="../mail/" class="action" id="takeMessage"><svg aria-hidden="true" class="ico"><use href="../icons.svg#mail"/></svg> 取出退信</a>
+   </div>
+ </section>
+</div>
+<div class="line-bottom"><button class="plain" data-hint><svg aria-hidden="true" class="ico"><use href="../icons.svg#light"/></svg> 看一点提示</button><button class="plain" id="reread" hidden><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg> 回看已听的内容</button></div></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-top"><h2 id="drawerName">调查手记</h2><button class="round" id="closeDrawer" aria-label="关闭窗口"><svg aria-hidden="true" class="ico"><use href="../icons.svg#x"/></svg></button></div>
+  <div id="drawerBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><div class="no-script">《流窜人工智能》是一场虚构的网络解谜游戏。请启用 JavaScript 以使用播放器和手记。<a href="../media/night-shift.mp3">直接听广播</a></div></noscript>
+</body></html>

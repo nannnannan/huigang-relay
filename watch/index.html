@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>渡口信号回放｜流窜人工智能</title>
+<meta name="description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta name="theme-color" content="#0a161c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="渡口信号回放｜流窜人工智能">
+<meta property="og:type" content="website">
+<meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../watch.css">
+<script src="../common.js" defer></script><script src="../watch.js" defer></script>
+</head>
+<body data-page="watch" class="page-watch">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <a href="../" class="call-sign" aria-label="洄港夜航，返回开场">
+    <svg viewBox="0 0 46 32" aria-hidden="true" class="station"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M2 14v4M7 10v12M12 6v20M17 11v10M22 2v28M27 6v20M32 12v8M37 9v14M42 14v4"/></g></svg>
+    <strong>洄港夜航</strong>
+  </a>
+  <span class="barName">航路记录仪</span>
+  <nav class="site-tools" aria-label="调查工具">
+    <button class="utility amb-btn" id="amb" type="button" aria-label="环境音，关闭" aria-pressed="false"><span id="ambIcon"><svg aria-hidden="true" class="ico"><use href="../icons.svg#muted"/></svg></span><span class="txt">环境音</span></button>
+    <button class="utility" id="journal" type="button" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg><span>调查手记</span><span class="notice" hidden></span></button>
+    <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#help"/></svg></button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><div class="archive-film">
+  <div class="film-h"><a class="crumb" href="../paper/#grid"><svg aria-hidden="true" class="ico"><use href="../icons.svg#back"/></svg> 回到配号表</a><a href="../media/last-ferry.mp4" download="洄港轮渡-停航信号.mp4" class="plain"><svg aria-hidden="true" class="ico"><use href="../icons.svg#down"/></svg> 保存录像</a></div>
+  <div class="film-title"><h1>末班船的十四秒</h1><time>2019.11.07　21:59:46</time></div>
+  <p>老周每夜交班都要打四盏灯。最后一次，他把亮灯的次序留给了话务员。</p>
+  <div class="film-monitor">
+    <video playsinline muted controls preload="metadata" id="film" poster="../media/signal-board.jpg" aria-label="洄港轮渡东岸灯号。无声信号回放" src="../media/last-ferry.mp4" aria-describedby="textFrames"></video>
+    <button id="beginClip" aria-label="播放无声录像"><svg aria-hidden="true" class="ico"><use href="../icons.svg#play"/></svg></button>
+  </div>
+  <div class="film-controls">
+    <button class="plain" id="restart"><svg aria-hidden="true" class="ico"><use href="../icons.svg#again"/></svg> 从头看</button>
+    <div id="jump" role="group" aria-label="跳到指定信号"><span>逐灯看</span><button data-at="2.5">01</button><button data-at="5.2">02</button><button data-at="7.9">03</button><button data-at="10.6">04</button></div>
+  </div>
+  <details id="textFrames"><summary>查看逐帧记录（含灯号）</summary>
+    <ol><li><time>21:59:48</time> 水塔亮起。</li><li><time>21:59:51</time> 浮桥亮起。</li><li><time>21:59:53</time> 钟楼亮起。</li><li><time>21:59:56</time> 货栈亮起。随后四处全暗。</li></ol></details>
+  <div class="foot-link"><button data-hint class="plain"><svg aria-hidden="true" class="ico"><use href="../icons.svg#light"/></svg> 提示</button><a href="../paper/#grid" class="action">把次序带回报纸 <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></a></div>
+</div></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-top"><h2 id="drawerName">调查手记</h2><button class="round" id="closeDrawer" aria-label="关闭窗口"><svg aria-hidden="true" class="ico"><use href="../icons.svg#x"/></svg></button></div>
+  <div id="drawerBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><div class="no-script">《流窜人工智能》是一场虚构的网络解谜游戏。请启用 JavaScript 以使用播放器和手记。<a href="../media/night-shift.mp3">直接听广播</a></div></noscript>
+</body></html>

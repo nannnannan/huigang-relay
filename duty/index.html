@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>失物值班簿｜流窜人工智能</title>
+<meta name="description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta name="theme-color" content="#0a161c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="失物值班簿｜流窜人工智能">
+<meta property="og:type" content="website">
+<meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../desk.css">
+<script src="../common.js" defer></script><script src="../duty.js" defer></script>
+</head>
+<body data-page="duty" class="page-duty">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <a href="../" class="call-sign" aria-label="洄港夜航，返回开场">
+    <svg viewBox="0 0 46 32" aria-hidden="true" class="station"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M2 14v4M7 10v12M12 6v20M17 11v10M22 2v28M27 6v20M32 12v8M37 9v14M42 14v4"/></g></svg>
+    <strong>洄港夜航</strong>
+  </a>
+  <span class="barName">洄港广播站</span>
+  <nav class="site-tools" aria-label="调查工具">
+    <button class="utility amb-btn" id="amb" type="button" aria-label="环境音，关闭" aria-pressed="false"><span id="ambIcon"><svg aria-hidden="true" class="ico"><use href="../icons.svg#muted"/></svg></span><span class="txt">环境音</span></button>
+    <button class="utility" id="journal" type="button" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg><span>调查手记</span><span class="notice" hidden></span></button>
+    <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#help"/></svg></button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><article class="folio">
+  <header class="filemark">
+    <a class="prev-strip" href="../#air"><svg aria-hidden="true" class="ico"><use href="../icons.svg#back"/></svg> 回放第 017 期</a>
+    <span class="mono">HG / 2019 – 11</span>
+  </header>
+  <div class="pad">
+    <div class="mast">
+      <svg viewBox="0 0 84 66" aria-hidden="true" class="mast-art"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M3 61h78M27 61l15-42 15 42m-26-9 19-10H34l19 10zm2 9h18M42 35V19M27 35a20 20 0 0 1 0-28m30 0a20 20 0 0 1 0 28M22 40a27 27 0 0 1 0-38m40 0a27 27 0 0 1 0 38M33 29a12 12 0 0 1 0-16m18 0a12 12 0 0 1 0 16"/><circle cx="42" cy="21" r="3" fill="currentColor"/></g></svg>
+      <div><h1>失物值班簿</h1><p>洄港广播站　夜班接线组</p></div>
+      <div class="seal" aria-label="已归档">已归档</div>
+    </div>
+    <section id="inquiry">
+      <div class="rule"></div>
+      <div class="form-top"><span>值班员索引</span><span>按工号查阅</span></div>
+      <form id="lookup" novalidate>
+        <label for="emp">来电者留下了哪四位数？</label>
+        <div class="punch">
+          <div id="employee">
+            <input autocomplete="off" type="text" maxlength="12" inputmode="numeric" placeholder="····" aria-label="四位工号" aria-describedby="queryStatus" id="emp" enterkeyhint="search">
+          </div>
+          <button class="press">查阅 <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></button>
+        </div>
+        <p id="queryStatus" aria-live="polite">每一组敲击对应一位数字。</p>
+      </form>
+      <div class="duty-note"><span>林岑留字</span><p>刚听了一遍，的确有四组。中间停得稍微久一点，就该往下一格写了。</p>
+      <button id="readAgain"><svg aria-hidden="true" class="ico"><use href="../icons.svg#audio"/></svg> 再听一遍</button><button id="seeAgain"><svg aria-hidden="true" class="ico"><use href="../icons.svg#signal"/></svg> 看敲击记录</button></div>
+    </section>
+    <section id="log" hidden>
+      <div class="rule"></div>
+      <div class="form-top"><span>值班员登记表</span><span>工号　<b class="mono">2413</b></span></div>
+      <div class="record">
+        <h2 tabindex="-1" id="found">旧渡口，十七号话机</h2>
+        <p class="assignment">夜间接线程序　／　配音　林岑</p>
+        <blockquote>第一次带它值班，有人问“怎么回家”。它把整张时刻表念完了。<br>过了两年再听，它先问了一句“你在哪一岸”。<br><br>今天拆话机。拔掉电话线，机房的打印机却吐了张纸条出来。</blockquote>
+        <p class="strip">我捡到了一个人的声音。<br>领回去的时候，能不能把我留下？</p>
+        <p class="by">陈默　记于停航当晚</p>
+      </div>
+      <h3 class="stitch">随簿移交　／　两件</h3>
+      <a class="evidence" href="../tape/"><span class="evi-pic"><svg aria-hidden="true" class="ico"><use href="../icons.svg#tape"/></svg></span><div><h3>双轨录音 <small id="tapeCheck"></small></h3><p>原带在哪个频率？听不出来的，画出来看。</p></div><svg aria-hidden="true" class="ico"><use href="../icons.svg#out"/></svg></a>
+      <a class="evidence" href="../paper/"><span class="evi-pic"><svg aria-hidden="true" class="ico"><use href="../icons.svg#paper"/></svg></span><div><h3>《洄港晚报》停航特刊 <small id="paperCheck"></small></h3><p>一张旧船票夹在报纸里。找到分机号码。</p></div><svg aria-hidden="true" class="ico"><use href="../icons.svg#out"/></svg></a>
+      <div class="go-station"><span>可分头查。拿到线索后，去总机验证。</span><a class="press" href="../exchange/">旧港总机 <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></a></div>
+    </section>
+    <div class="duty-end"><button type="button" data-hint><svg aria-hidden="true" class="ico"><use href="../icons.svg#light"/></svg> 翻一点提示</button><span>夜 航 档 案　·　017</span></div>
+  </div>
+</article></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-top"><h2 id="drawerName">调查手记</h2><button class="round" id="closeDrawer" aria-label="关闭窗口"><svg aria-hidden="true" class="ico"><use href="../icons.svg#x"/></svg></button></div>
+  <div id="drawerBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><div class="no-script">《流窜人工智能》是一场虚构的网络解谜游戏。请启用 JavaScript 以使用播放器和手记。<a href="../media/night-shift.mp3">直接听广播</a></div></noscript>
+</body></html>

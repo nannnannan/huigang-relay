@@ -6,4 +6,5 @@
 *.woff2 binary
 *.mp4 binary
 *.pdf binary
-*.eml -text
+*.eml binary
+*.woff binary

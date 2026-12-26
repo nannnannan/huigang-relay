@@ -1,0 +1,56 @@
+.page-duty{background:linear-gradient(#061218ca,#04090ef7),url(media/studio.webp) 65% 50%/cover fixed,#0a151c}
+.page-duty main{padding:clamp(12px,4vh,50px) 6vw 78px}
+.folio{--paper:#eee7d2;--brown:#272924;--rust:#a13824;max-width:760px;margin:auto;background:var(--paper);box-shadow:0 18px 73px -5px #000a,5px 5px #b6b09d,10px 8px #4d483e;color:var(--brown);position:relative}
+.folio:before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(105deg,#9e8b5a09 0px,#9e8b5a09 1px,transparent 2px,transparent 4px),radial-gradient(ellipse at 15% 4%,#fff9,transparent 67%),linear-gradient(88deg,#44341c14,transparent 18%,#f7d8a42e);pointer-events:none}
+.folio:after{pointer-events:none;content:'';position:absolute;z-index:2;left:8px;top:62px;bottom:12px;width:14px;background:radial-gradient(circle,#17222a 3px,#8b816b99 4px,transparent 5px) 50% 0/12px 36px repeat-y}
+.folio :focus-visible{outline-color:var(--rust)}
+.filemark{position:relative;background:#a5b7aa42;border-bottom:1px solid #68746861;padding:5px 26px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.filemark .mono{font-size:13px;letter-spacing:.08em}
+.prev-strip,.press,.duty-note button,.duty-end button{display:inline-flex;align-items:center;gap:8px;min-height:41px}
+.pad{position:relative;padding:clamp(25px,4vh,38px) clamp(36px,5vw,75px) 23px}
+.mast{display:flex;align-items:center;gap:16px;padding-bottom:26px}
+.mast-art{width:67px;height:67px}
+.mast h1{font:800 clamp(31px,3vw,44px)/1.18 var(--song);letter-spacing:.18em}
+.mast p{letter-spacing:.19em;font-size:14px;margin-top:6px;font-family:'FangSong','STFangsong',var(--text);font-weight:600}
+.seal{transform:rotate(-9deg);font:800 19px var(--song);letter-spacing:.16em;line-height:1;color:var(--rust);border:3px double;padding:9px 11px;margin:0 14px 0 auto;opacity:.87}
+.rule{height:6px;border-top:3px solid;border-bottom:1px solid}
+.form-top,.duty-end,.go-station{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;letter-spacing:.09em;padding-block:12px;border-bottom:1px solid #655f4e67}
+.form-top .mono{font-size:17px;color:var(--rust)}
+#lookup{padding:clamp(24px,4vh,48px) 0 23px}
+#lookup label{font:800 clamp(19px,1.6vw,25px)/1.4 var(--song);display:block;margin-bottom:20px}
+.punch{display:flex;gap:18px;align-items:center}
+#employee{display:flex;align-items:center;flex:1;max-width:280px}
+#emp{width:100%;font:600 31px/1.3 var(--mono);letter-spacing:.6em;padding:8px 7px 8px calc(7px + .58em);background:#fffdf040;border:1px solid #898473;color:var(--rust);text-align:center;box-shadow:inset 0 1px 3px #5a473114}
+#emp::placeholder{color:#8b876f}
+.press{justify-content:center;gap:16px;min-height:56px;background:#203f3c;color:#fff6de;padding:11px 25px;font-weight:600;font-size:16px;letter-spacing:.12em;box-shadow:0 3px 0 #102724}
+#queryStatus{font-size:14px;color:#625d50;margin-top:12px;min-height:1.65em}#queryStatus.wrong{color:#972c1d}
+.duty-note{background:#dbc89546;border-left:2px solid #a39564;padding:16px 21px 8px}
+.duty-note>span{color:#814221;font-size:14px;font-weight:700;letter-spacing:.18em}
+.duty-note p{margin-block:6px;font-size:16px;line-height:1.9}
+.duty-note button,.duty-end button{font-size:14px;color:#224e52;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.duty-note button+button{margin-left:21px}
+.duty-end{font-size:12px;color:#716d5b;border:none;padding:16px 0 0;gap:6px}
+.duty-end button{text-decoration:none}
+.record{padding-block:26px}
+.record h2{font:800 clamp(23px,2.25vw,32px) var(--song);letter-spacing:.055em;outline:none}
+.assignment{font-size:14px;color:var(--rust);margin-top:4px;letter-spacing:.06em}
+.record blockquote{font:17px/2 var(--text);margin-block:19px 15px;background:repeating-linear-gradient(transparent,transparent 33px,#657c7630 33px,#657c7630 34px)}
+.strip{background:#fffbee;padding:14px 17px;width:fit-content;max-width:96%;margin:18px auto 10px;color:#393f3a;font:600 16px/1.75 var(--mono),var(--text);letter-spacing:.07em;box-shadow:0 2px 4px #3c351815;transform:rotate(-1.4deg);border-inline:2px dotted #cdbb99}
+.by{text-align:right;color:#69624d;font-size:14px}
+.stitch{letter-spacing:.16em;padding-block:10px;border-block:1px solid #434237;color:#393a31;font-size:14px}
+.evidence{display:flex;align-items:center;gap:18px;border-bottom:1px solid #a8a08580;padding:18px 4px}
+.evidence h3{font:800 20px var(--song);margin-bottom:5px}
+.evidence small{color:#29615b;font:600 12px var(--text)}
+.evidence p,.go-station span{font-size:14px;color:#554e3c}
+.evidence>.ico{margin-left:auto;width:20px;height:20px}
+.evi-pic{color:var(--rust);font-size:30px;flex:none}
+.go-station{padding-block:22px}.go-station span{letter-spacing:0}.go-station .press{min-height:44px;font-size:15px}
+@media(hover:hover){.press:hover{background:#a43726;box-shadow:0 3px #692213}.duty-note button:hover,.prev-strip:hover,.duty-end button:hover{color:#ae421c}.evidence:hover{background:#b2804912;color:#9e3321;padding-inline:8px}}
+@media(max-width:610px){
+ .page-duty main{padding:8px 4vw 54px}.folio{box-shadow:0 12px 38px #0006,4px 3px #b6b09d}.pad{padding:24px 18px 13px 24px}.folio:after{left:2px;width:10px;background-size:10px 31px;background-image:radial-gradient(circle,#17222a 2px,#8b816b99 3px,transparent 3px)}
+ .filemark{padding:2px 16px;font-size:13px}.filemark .mono{font-size:11px}.mast{gap:10px;padding-bottom:23px}.mast-art{width:45px;height:45px}.mast h1{font-size:28px;letter-spacing:.08em}.mast p{font-size:12px;letter-spacing:.06em}.seal{font-size:14px;padding:7px;margin-right:3px;letter-spacing:.1em}
+ .form-top{font-size:13px}.punch{gap:10px}#emp{font-size:24px;min-height:49px;letter-spacing:.38em;padding-left:.65em}.press{min-height:47px;font-size:15px;gap:7px;padding-inline:15px}
+ .duty-note{padding:13px 15px 5px}.duty-note p{font-size:15px}.duty-note button+button{margin-left:10px}.duty-note button{gap:5px;font-size:13px}
+ .record blockquote{font-size:16px;line-height:2;background-size:auto 32px;background-image:linear-gradient(transparent 31px,#657c7630 31px)}.strip{font-size:14px;letter-spacing:.01em;padding:12px 10px}.evidence{gap:12px}.evi-pic{font-size:23px}.evidence h3{font-size:17px}.evidence p{font-size:13px}.go-station{align-items:stretch;flex-direction:column}
+}
+@media(max-width:360px){.mast-art{display:none}.duty-note button+button{margin-left:0}.duty-note{display:flex;flex-wrap:wrap;justify-content:space-between}.duty-end{letter-spacing:0}.duty-note button{font-size:12px}}

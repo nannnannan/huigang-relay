@@ -1,0 +1,41 @@
+.page-mail{background:linear-gradient(#102028,#09151c 67%)}
+.page-mail main{width:min(800px,92vw);margin:15px auto 0;padding-bottom:54px}
+.envelope{background:#f2f0e7;color:#202626;box-shadow:0 20px 50px #0004;position:relative}
+.envelope :focus-visible{outline-color:#973715}
+.envelope:before{display:block;content:'';height:7px;background:repeating-linear-gradient(132deg,#b6432b 0px,#b6432b 15px,#f6f2e8 16px,#f6f2e8 28px,#32626a 29px,#32626a 43px,#f6f2e8 44px,#f6f2e8 55px)}
+.mail-bar,.attach-title,.attach-tabs,.mail-back,.attach-title a,.attach-title h2,.openText,.attach-tabs a{display:flex;align-items:center;gap:8px}
+.mail-bar{background:#e4e7df;color:#295352;font-size:14px;letter-spacing:.035em;justify-content:space-between;padding:7px 29px;border-bottom:1px solid #c8d0c8}
+.mail-back,.openText,.attach-title a,.attach-tabs a{min-height:39px}
+.letter{padding:36px clamp(28px,5vw,68px) 28px}
+.mail-heading{position:relative;border-bottom:1px solid #99aaa9;padding-bottom:18px}
+.mail-heading h1{font:800 clamp(24px,2.45vw,32px)/1.45 var(--song);margin-bottom:14px;letter-spacing:.055em}
+.mail-heading p{font-size:15px;color:#405655}
+.mail-heading time{font:14px var(--text);color:#646a65;display:inline-block;margin-top:7px}
+.postmark{color:#aa3827;letter-spacing:.14em;font:800 19px var(--song);transform:rotate(-9deg);border:4px double #aa3827;padding:6px 12px;position:absolute;right:1%;top:28%}
+.mail-body{padding-top:12px;font-size:17px;line-height:2;letter-spacing:.04em}
+.mail-body p{margin:12px 0 16px}.signature{text-align:right}
+.attachment{padding-top:10px;border-top:1px dashed #bfb8a1}
+.attach-title{justify-content:space-between;flex-wrap:wrap;gap:4px}
+.attach-title a,.attach-tabs a,.openText{color:#265558;font-size:14px}
+.attach-title a:hover,.attach-tabs a:hover,.openText:hover,.mail-back:hover{color:#a13321}
+.attach-title h2{font-size:17px;color:#353e3a}
+.attach-tabs{margin-top:14px;gap:0;border-bottom:2px solid #234f50}
+.attach-tabs button{min-height:42px;padding:10px 19px;line-height:1.4;letter-spacing:.05em;font-size:15px}
+.attach-tabs button[aria-pressed=true]{background:#234f50;color:white}
+.attach-tabs a{margin-left:auto;gap:4px;white-space:nowrap}
+.attach-tabs a .ico{width:15px}
+#comparison{background:#e4e4d9;border:1px solid #d4d6cd;border-top:none;padding:17px 19px 15px}
+#comparison p{display:flex;align-items:baseline;gap:16px;padding:5px 0;line-height:1.85;border-bottom:1px solid #bfbeac55;font-size:16px}
+#comparison p:last-child{border:none}
+#comparison p span{font:14px var(--mono);color:#646d63}
+#comparison p.redact{color:#854835}
+#comparison strong{display:block;font-weight:500;font-size:15px}
+.openText{width:fit-content;margin-top:6px}
+.fiction{font-size:13px;color:#606968;margin-top:9px;line-height:1.75}
+@media(max-width:615px){
+  .page-mail main{margin-top:7px}.letter{padding:22px 17px}.mail-bar{font-size:13px;padding:3px 16px}.mail-heading h1{font-size:23px;letter-spacing:.025em}.postmark{font-size:14px;letter-spacing:.06em;top:45%;padding:4px 7px}
+  .mail-heading time{font-size:12px}.mail-heading p{font-size:14px}.mail-body{font-size:16px;line-height:1.94;padding-top:8px}
+  .attach-title a,.openText{font-size:13px}.attach-tabs button{font-size:14px;padding-inline:11px}.attach-tabs a{font-size:12px}.attach-tabs a .ico{width:13px}
+  #comparison{padding:12px}#comparison p{gap:10px;font-size:15px}#comparison p span{font-size:13px}.fiction{font-size:12px}
+}
+@media(max-width:370px){.attach-tabs button{font-size:13px;padding-inline:7px}.postmark{right:0;padding:4px 3px}.attach-title a{font-size:12px}.attach-tabs a{font-size:11px}.page-mail .foot-link a{padding-inline:15px}}

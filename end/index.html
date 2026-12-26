@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>天亮以后｜流窜人工智能</title>
+<meta name="description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta name="theme-color" content="#0a161c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="天亮以后｜流窜人工智能">
+<meta property="og:type" content="website">
+<meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../end.css">
+<script src="../common.js" defer></script><script src="../end.js" defer></script>
+</head>
+<body data-page="end" class="page-end">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <a href="../" class="call-sign" aria-label="洄港夜航，返回开场">
+    <svg viewBox="0 0 46 32" aria-hidden="true" class="station"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M2 14v4M7 10v12M12 6v20M17 11v10M22 2v28M27 6v20M32 12v8M37 9v14M42 14v4"/></g></svg>
+    <strong>洄港夜航</strong>
+  </a>
+
+  <nav class="site-tools" aria-label="调查工具">
+    <button class="utility amb-btn" id="amb" type="button" aria-label="环境音，关闭" aria-pressed="false"><span id="ambIcon"><svg aria-hidden="true" class="ico"><use href="../icons.svg#muted"/></svg></span><span class="txt">环境音</span></button>
+    <button class="utility" id="journal" type="button" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg><span>调查手记</span><span class="notice" hidden></span></button>
+    <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#help"/></svg></button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><div class="last-scene" aria-hidden="true"></div>
+<section class="outcome">
+  <div class="badge" id="stamp">夜班记录</div>
+  <h1 id="result">还没到天亮</h1>
+  <div id="prose"><p>洄港的旧电话还在响。先听听那头想说什么。</p></div>
+  <section id="closingCast" hidden>
+    <button id="morningPlay" type="button" class="round" aria-label="播放清晨广播"><svg aria-hidden="true" class="ico"><use href="../icons.svg#play"/></svg></button>
+    <div class="preface"><strong>林岑的清晨广播</strong><span id="morningTime" class="mono">00:00 / 00:19</span>
+      <input aria-label="清晨广播进度" type="range" id="morningSeek" min="0" value="0"></div>
+    <audio id="morning" preload="none" src="../media/first-light.mp3"></audio>
+    <button id="words" class="plain"><svg aria-hidden="true" class="ico"><use href="../icons.svg#paper"/></svg> 文字</button>
+  </section>
+  <div id="arrive" hidden><span>江上雾大。到家，回个字。</span><button id="replyOne">回一个“到” <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></button></div>
+  <div id="echo" role="status"></div>
+  <div class="closing-actions">
+    <a id="reopen" class="action" href="../">回到夜航 <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></a>
+    <button class="plain" id="shareLast" hidden><svg aria-hidden="true" class="ico"><use href="../icons.svg#copy"/></svg> 传给下一位听众</button>
+  </div>
+  <p class="collected" id="collected"></p>
+</section></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-top"><h2 id="drawerName">调查手记</h2><button class="round" id="closeDrawer" aria-label="关闭窗口"><svg aria-hidden="true" class="ico"><use href="../icons.svg#x"/></svg></button></div>
+  <div id="drawerBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><div class="no-script">《流窜人工智能》是一场虚构的网络解谜游戏。请启用 JavaScript 以使用播放器和手记。<a href="../media/night-shift.mp3">直接听广播</a></div></noscript>
+</body></html>

@@ -1,0 +1,14 @@
+.page-missing{background:#060f13}
+.page-missing:before{content:'';inset:0;position:fixed;z-index:-1;background:linear-gradient(90deg,#061117f7,#061117be 42%,#07141a33 82%),linear-gradient(180deg,#08182099,transparent 50%,#07141a8a),url('media/dawn.webp') 70% 60%/cover;filter:grayscale(.8) brightness(.78)}
+.vacancy{width:min(1140px,85vw);min-height:calc(95svh - var(--header));margin:auto;display:flex;align-items:center;padding:30px 0 50px}
+.lost-text{max-width:580px}
+.code404{display:block;font:600 clamp(105px,11vw,177px)/.86 var(--mono);letter-spacing:.055em;color:#ff754c;text-shadow:-3px 0 #72321d,3px 0 #093936}
+.notch{margin:26px 0;height:1px;width:100%;background:repeating-linear-gradient(to right,#bdded555 0 4px,transparent 4px 9px)}
+.vacancy h1{font:800 clamp(30px,3.05vw,49px)/1.4 var(--song);letter-spacing:.08em}
+#dead{font-size:16px;line-height:1.9;color:#c4d1d1;margin:11px 0 24px}
+.lost-letter{display:flex;align-items:center;gap:17px;margin-block:22px 28px;color:#ccd7da;font-size:15px;line-height:1.92}
+.lost-letter>span{font-size:29px;color:#d1c59d}
+.lost-letter strong{font-size:17px;letter-spacing:.07em;color:#f1e9d9}
+#sent{font-size:15px;line-height:1.8;color:#e6d5c2;margin:19px 0 7px}
+#same{color:#ffd1b0}
+@media(max-width:560px){.vacancy{width:87vw}.page-missing:before{background-position:67% 50%}.notch{margin-block:20px}.vacancy h1{font-size:29px}#sent{font-size:14px}}

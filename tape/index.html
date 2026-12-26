@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第十七盘磁带｜流窜人工智能</title>
+<meta name="description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta name="theme-color" content="#0a161c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="第十七盘磁带｜流窜人工智能">
+<meta property="og:type" content="website">
+<meta property="og:description" content="七年前，洄港拆掉了最后一座公用电话亭。今晚，它打进了电台。一场可以独自或结伴追查的中文网络解谜故事。">
+<meta property="og:image" content="https://relay.nannlabs.com/media/poster.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../lab.css">
+<script src="../common.js" defer></script><script src="../tape.js" defer></script>
+</head>
+<body data-page="tape" class="page-tape">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <a href="../" class="call-sign" aria-label="洄港夜航，返回开场">
+    <svg viewBox="0 0 46 32" aria-hidden="true" class="station"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M2 14v4M7 10v12M12 6v20M17 11v10M22 2v28M27 6v20M32 12v8M37 9v14M42 14v4"/></g></svg>
+    <strong>洄港夜航</strong>
+  </a>
+  <span class="barName">录音修复室</span>
+  <nav class="site-tools" aria-label="调查工具">
+    <button class="utility amb-btn" id="amb" type="button" aria-label="环境音，关闭" aria-pressed="false"><span id="ambIcon"><svg aria-hidden="true" class="ico"><use href="../icons.svg#muted"/></svg></span><span class="txt">环境音</span></button>
+    <button class="utility" id="journal" type="button" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#book"/></svg><span>调查手记</span><span class="notice" hidden></span></button>
+    <button class="utility mini" id="guide" type="button" title="玩法说明" aria-label="玩法说明" aria-haspopup="dialog"><svg aria-hidden="true" class="ico"><use href="../icons.svg#help"/></svg></button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><div class="lab-wrap">
+  <div class="rail"><a class="crumb" href="../duty/"><svg aria-hidden="true" class="ico"><use href="../icons.svg#back"/></svg> 值班簿</a><button class="plain" data-copy="/tape/"><svg aria-hidden="true" class="ico"><use href="../icons.svg#copy"/></svg> 分享这盘带子</button></div>
+  <div class="lab-head"><h1>第十七盘磁带</h1><a class="plain" href="../media/17-B.wav" download="17-B.wav"><svg aria-hidden="true" class="ico"><use href="../icons.svg#down"/></svg> 原始双声道 WAV</a></div>
+  <p class="intro">带盒上贴了张便签。<q>左边是她，右边是它。修完以后带子装反了。别只顾着听。</q></p>
+  <article class="machine" id="machine">
+    <div class="instrument">
+      <div class="readouts"><span><i></i> <b id="scopeText">波形</b> <i class="slash">/</i> <b id="trackText">左声道</b></span><span id="info">16 kHz　·　16 bit</span></div>
+      <figure class="scope">
+        <canvas id="signal" width="1000" height="366" role="img" aria-label="磁带录制的人声波形"></canvas>
+        <i id="currentHead"></i><div id="signalWait" role="status">正在读带…</div>
+      </figure>
+      <div class="playBar">
+        <button type="button" class="round" id="tapPlay" aria-label="播放" disabled><svg aria-hidden="true" class="ico"><use href="../icons.svg#play"/></svg></button>
+        <input type="range" min="0" max="8" step=".01" value="0" id="tapSlider" aria-label="磁带进度">
+        <span id="tapeClock" class="mono">00:00 / 00:08</span>
+      </div>
+      <audio id="reelAudio" preload="metadata"></audio>
+    </div>
+    <div class="selector">
+      <div class="cassette" aria-hidden="true">
+        <div class="cass-label"><strong>B</strong><span>试录 · 17</span><i></i></div>
+        <div class="cass-band"><b></b><i></i><b></b></div><div class="cass-notch"></div>
+      </div>
+      <div class="bank" role="group" aria-label="声道"><span>声道</span><button data-channel="0" aria-pressed="true">左</button><button data-channel="1" aria-pressed="false">右</button></div>
+      <div class="bank" role="group" aria-label="显示"><span>显示</span><button data-view="wave" aria-pressed="true">波形</button><button data-view="freq" aria-pressed="false">频谱</button></div>
+      <div class="bank" role="group" aria-label="走带"><span>走带</span><button data-dir="0" aria-pressed="true">正放</button><button data-dir="1" aria-pressed="false">倒放</button></div>
+    </div>
+  </article>
+  <div class="lab-notes">
+    <p id="reading" role="status">波形表示声音的强弱。换成频谱，可以把声音的高低画出来。</p>
+    <details><summary>文字记录与读图辅助</summary><p id="description"></p></details>
+  </div>
+  <div class="foot-link"><button class="plain" data-hint><svg aria-hidden="true" class="ico"><use href="../icons.svg#light"/></svg> 提示</button><a href="../exchange/#tune" class="action">去总机调频 <svg aria-hidden="true" class="ico"><use href="../icons.svg#arrow"/></svg></a></div>
+</div></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-top"><h2 id="drawerName">调查手记</h2><button class="round" id="closeDrawer" aria-label="关闭窗口"><svg aria-hidden="true" class="ico"><use href="../icons.svg#x"/></svg></button></div>
+  <div id="drawerBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><div class="no-script">《流窜人工智能》是一场虚构的网络解谜游戏。请启用 JavaScript 以使用播放器和手记。<a href="../media/night-shift.mp3">直接听广播</a></div></noscript>
+</body></html>
